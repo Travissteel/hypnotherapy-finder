@@ -175,9 +175,9 @@ export default async function HypnotherapyNearMePage() {
           {/* Broad Near Me Intent */}
           <section style={{ padding: '64px 24px', background: 'var(--hf-bg)' }}>
             <div style={{ maxWidth: 880, margin: '0 auto' }}>
-              <h2 style={{ fontSize: 28, fontWeight: 700, color: 'var(--hf-fg)', marginBottom: 16 }}>What to Do After Typing “Hypnotherapist Near Me”</h2>
+              <h2 style={{ fontSize: 28, fontWeight: 700, color: 'var(--hf-fg)', marginBottom: 16 }}>What to Do After Typing “Hypnotherapy Near Me”</h2>
               <p style={{ fontSize: 15, color: 'var(--hf-fg-dim)', lineHeight: 1.75, marginBottom: 22 }}>
-                A broad <strong style={{ color: 'var(--hf-fg)' }}>hypnotherapist near me</strong> search should not end with whichever city page Google surfaces first. Use the search as the opening filter: find nearby names, compare direct contact details, then ask the questions that decide whether a practitioner belongs on your shortlist.
+                A broad <strong style={{ color: 'var(--hf-fg)' }}>hypnotherapy near me</strong> search should not end with whichever city page Google surfaces first. Use the search as the opening filter: find nearby names, compare direct contact details, then ask the questions that decide whether a practitioner belongs on your shortlist.
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 18 }}>
                 {[

@@ -332,8 +332,8 @@ export default async function LocationPage({ params }: LocationPageProps) {
                   using the query wording as anchor text.
                 */}
                 <p style={{ fontSize: 14, color: 'var(--hf-fg-dim)', lineHeight: 1.7, marginTop: 20, fontWeight: 300 }}>
-                  Not based in {city.name}? Search for a{' '}
-                  <Link href="/hypnotherapy-near-me" className="hf-link-hover" style={{ color: 'var(--hf-accent)', textDecoration: 'none', fontWeight: 500 }}>hypnotherapist near me</Link>
+                  Not based in {city.name}? Search for{' '}
+                  <Link href="/hypnotherapy-near-me" className="hf-link-hover" style={{ color: 'var(--hf-accent)', textDecoration: 'none', fontWeight: 500 }}>hypnotherapy near me</Link>
                   {' '}nationwide, or{' '}
                   <Link href="/find-a-hypnotherapist" className="hf-link-hover" style={{ color: 'var(--hf-accent)', textDecoration: 'none', fontWeight: 500 }}>hypnotherapists</Link>
                   {' '}in the national directory by concern and session type. You can also{' '}
