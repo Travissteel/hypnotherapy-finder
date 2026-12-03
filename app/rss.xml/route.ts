@@ -1,5 +1,8 @@
 import { getAllPosts } from '@/lib/blog';
 
+export const dynamic = 'force-static';
+export const revalidate = false;
+
 const BASE_URL = 'https://hypnotherapy-finder.com';
 
 function escapeXml(text: string): string {
@@ -43,7 +46,7 @@ ${items}
   return new Response(rss, {
     headers: {
       'Content-Type': 'application/rss+xml; charset=utf-8',
-      'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+      'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800',
     },
   });
 }

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePractitionerProfile } from '@/lib/revalidate-practitioner';
 import { createRouteHandlerClient } from '@/lib/supabase/server';
 import { sendClaimApprovedEmail, sendClaimRejectedEmail } from '@/lib/email/send-emails';
 
@@ -136,6 +137,10 @@ export async function PATCH(
       .single();
 
     if (updateError) throw updateError;
+
+    if (status === 'approved') {
+      revalidatePractitionerProfile(claim.practitioner?.slug);
+    }
 
     // Create audit log
     await supabase.from('audit_logs').insert({

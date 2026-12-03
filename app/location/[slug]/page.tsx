@@ -14,6 +14,13 @@ interface LocationPageProps {
   params: Promise<{ slug: string }>;
 }
 
+// City pages are compiled from the checked-in directory and rarely change.
+// Keep them fully static so crawlers are served from the CDN instead of the
+// durable ISR cache. Slugs outside the directory 404 without a render.
+export const dynamic = 'force-static';
+export const dynamicParams = false;
+export const revalidate = false;
+
 export async function generateStaticParams() {
   const cities = getAllCities();
   return cities.map((city) => ({ slug: city.slug }));
@@ -686,7 +693,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
                       ].map(([item, href]) => (
                         <li key={item} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 13, color: 'var(--hf-fg-dim)', lineHeight: 1.5 }}>
                           <span style={{ color: 'var(--hf-accent)', flexShrink: 0 }}>✓</span>
-                          <Link href={href} className="hf-link-hover" style={{ color: 'var(--hf-fg-dim)', textDecoration: 'none' }}>{item}</Link>
+                          <Link href={href} prefetch={false} className="hf-link-hover" style={{ color: 'var(--hf-fg-dim)', textDecoration: 'none' }}>{item}</Link>
                         </li>
                       ))}
                     </ul>
@@ -801,7 +808,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
                     { href: '/anxiety-quiz', title: 'Anxiety & Stress Quiz', desc: 'Evaluate daily stress and anxiety' },
                     { href: '/agoraphobia-test', title: 'Agoraphobia Test', desc: 'Evaluate fear of open or crowded places' }
                   ].map((quiz) => (
-                    <Link key={quiz.href} href={quiz.href} className="hf-card-hover" style={{ display: 'block', padding: '16px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '8px', textDecoration: 'none', textAlign: 'left' }}>
+                    <Link key={quiz.href} href={quiz.href} prefetch={false} className="hf-card-hover" style={{ display: 'block', padding: '16px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '8px', textDecoration: 'none', textAlign: 'left' }}>
                       <h4 style={{ fontSize: 13, fontWeight: 600, color: 'var(--hf-accent)', marginBottom: 4 }}>{quiz.title}</h4>
                       <p style={{ fontSize: 11, color: 'var(--hf-fg-dim)' }}>{quiz.desc}</p>
                     </Link>
@@ -821,7 +828,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
                   { href: '/weight-loss-hypnotherapy', title: 'Weight Loss Hypnotherapy', desc: 'Sustainable weight management' },
                   { href: '/quit-smoking-hypnotherapy', title: 'Quit Smoking Hypnotherapy', desc: 'Break free from nicotine' },
                 ].map((link) => (
-                  <Link key={link.href} href={link.href} className="glass-card hf-card-hover" style={{ display: 'block', padding: '20px', textDecoration: 'none', textAlign: 'center' }}>
+                  <Link key={link.href} href={link.href} prefetch={false} className="glass-card hf-card-hover" style={{ display: 'block', padding: '20px', textDecoration: 'none', textAlign: 'center' }}>
                     <h3 style={{ fontSize: 14, fontWeight: 600, color: 'var(--hf-accent)', marginBottom: 6 }}>{link.title}</h3>
                     <p style={{ fontSize: 12, color: 'var(--hf-fg-dim)' }}>{link.desc}</p>
                   </Link>

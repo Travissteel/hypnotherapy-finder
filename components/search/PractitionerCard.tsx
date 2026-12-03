@@ -183,6 +183,7 @@ export const PractitionerCard: React.FC<PractitionerCardProps> = ({ practitioner
       {/* CTA */}
       <Link
         href={`/practitioner/${practitioner.slug}`}
+        prefetch={false}
         style={{
           display: 'flex',
           alignItems: 'center',

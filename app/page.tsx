@@ -218,6 +218,7 @@ export default function Home() {
                   <Link
                     key={city.slug}
                     href={`/location/${city.slug}`}
+                    prefetch={false}
                     className="glass-card hf-card-hover"
                     style={{ padding: '20px', textDecoration: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}
                   >

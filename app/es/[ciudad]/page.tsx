@@ -16,6 +16,10 @@ interface EsCityPageProps {
   params: Promise<{ ciudad: string }>;
 }
 
+export const dynamic = 'force-static';
+export const dynamicParams = false;
+export const revalidate = false;
+
 export async function generateStaticParams() {
   return getSpanishCities().map(c => ({ ciudad: c.slug }));
 }
@@ -237,6 +241,7 @@ export default async function EsCityPage({ params }: EsCityPageProps) {
                     <Link
                       key={c.slug}
                       href={`/es/${c.slug}`}
+                      prefetch={false}
                       className="glass-card hf-card-hover"
                       style={{ padding: 16, textAlign: 'center', textDecoration: 'none', display: 'block' }}
                     >
