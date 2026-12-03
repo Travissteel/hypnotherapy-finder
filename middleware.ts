@@ -27,6 +27,19 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(newUrl, 301);
   }
 
+  // Public directory, quiz, and content pages are fully static. Running
+  // Supabase auth on them can refresh cookies onto the response, and a
+  // Set-Cookie makes the CDN skip its cache — every crawler hit then falls
+  // through to the durable ISR cache. Session checks only matter where the
+  // response actually branches on the user.
+  const sessionPaths = ['/dashboard', '/claim-listing', '/profile', '/admin', '/login', '/practitioner-signup'];
+  const needsSession = sessionPaths.some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`)
+  );
+  if (!needsSession) {
+    return NextResponse.next();
+  }
+
   let res = NextResponse.next({
     request: {
       headers: req.headers,

@@ -32,10 +32,23 @@ const practitionerSnippetOverrides: Record<string, { title: string; description:
   },
 };
 
+// Baked at build time. A time-based revalidate would expire every edge copy of
+// all 1,150 profiles and bill an ISR read the next time a crawler fetched each
+// one. Claim edits refresh a single path via revalidatePath; everyone else
+// updates on the next deploy. Unknown slugs 404 instead of rendering on demand,
+// so bot probes cannot fill the ISR cache with one entry per garbage URL.
+export const dynamic = 'force-static';
+export const dynamicParams = false;
+export const revalidate = false;
+
+const REMOVED_PRACTITIONER_SLUGS = new Set(['jq-new-york-67']);
+
 export async function generateStaticParams() {
   const { getAllPractitioners } = await import('@/lib/data/practitioners');
   const practitioners = getAllPractitioners();
-  return practitioners.map((practitioner) => ({ slug: practitioner.slug }));
+  return practitioners
+    .filter((practitioner) => practitioner.slug && !REMOVED_PRACTITIONER_SLUGS.has(practitioner.slug))
+    .map((practitioner) => ({ slug: practitioner.slug }));
 }
 
 async function getPractitioner(slugOrId: string) {
@@ -140,7 +153,7 @@ export default async function PractitionerPage({ params }: PractitionerPageProps
             <Link href="/search" style={breadcrumbLinkStyle}>Find a Therapist</Link>
             <ChevronRight style={{ width: 10, height: 10, color: 'var(--hf-fg-dim)' }} />
             {practitioner.citySlug || practitioner.city_slug ? (
-              <Link href={`/location/${practitioner.citySlug || practitioner.city_slug}`} style={breadcrumbLinkStyle}>{practitioner.city}</Link>
+              <Link href={`/location/${practitioner.citySlug || practitioner.city_slug}`} prefetch={false} style={breadcrumbLinkStyle}>{practitioner.city}</Link>
             ) : (
               <Link href={`/search?location=${practitioner.city}`} style={breadcrumbLinkStyle}>{practitioner.city}</Link>
             )}
@@ -193,7 +206,7 @@ export default async function PractitionerPage({ params }: PractitionerPageProps
                       <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--hf-fg-dim)' }}>
                         <MapPin style={{ width: 14, height: 14, color: 'var(--hf-accent)' }} />{' '}
                         {practitioner.citySlug || practitioner.city_slug ? (
-                          <Link href={`/location/${practitioner.citySlug || practitioner.city_slug}`} className="hf-link-hover" style={{ color: 'var(--hf-accent)', textDecoration: 'none', fontWeight: 500 }}>
+                          <Link href={`/location/${practitioner.citySlug || practitioner.city_slug}`} prefetch={false} className="hf-link-hover" style={{ color: 'var(--hf-accent)', textDecoration: 'none', fontWeight: 500 }}>
                             {practitioner.city}, {practitioner.state}
                           </Link>
                         ) : (

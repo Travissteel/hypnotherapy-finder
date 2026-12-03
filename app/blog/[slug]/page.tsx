@@ -42,6 +42,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     };
 }
 
+export const dynamic = 'force-static';
+export const dynamicParams = false;
+export const revalidate = false;
+
 export async function generateStaticParams() {
     const posts = getAllPosts();
     return posts.map((post) => ({

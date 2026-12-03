@@ -244,7 +244,7 @@ export default async function FindAHypnotherapistPage() {
                             </p>
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center', marginBottom: 32 }}>
                                 {highInventoryCities.map((city) => (
-                                    <Link key={city.slug} href={`/location/${city.slug}`} className="hf-link-hover" style={{ color: 'var(--hf-accent)', textDecoration: 'none', fontSize: 13, fontWeight: 600 }}>
+                                    <Link key={city.slug} href={`/location/${city.slug}`} prefetch={false} className="hf-link-hover" style={{ color: 'var(--hf-accent)', textDecoration: 'none', fontSize: 13, fontWeight: 600 }}>
                                         {city.name} hypnotherapists
                                     </Link>
                                 ))}
@@ -254,6 +254,7 @@ export default async function FindAHypnotherapistPage() {
                                     <Link
                                         key={city.slug}
                                         href={`/location/${city.slug}`}
+                                        prefetch={false}
                                         className="glass-card"
                                         style={{ padding: 16, textAlign: 'center', textDecoration: 'none', display: 'block' }}
                                     >
