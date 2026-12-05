@@ -6,22 +6,22 @@ import { MapPin, Search, CheckCircle, Users, Star, Shield, Award } from 'lucide-
 import { getAllPractitioners, getCitiesByInventory } from '@/lib/data/practitioners';
 
 export const metadata = {
-    title: 'Hypnotherapists Directory | Compare Profiles Before Booking',
-    description: 'Compare 1,150+ US hypnotherapist profiles by city, focus area, session format, website and phone details before contacting practitioners directly.',
+    title: 'Find a Hypnotherapist | US Directory & Profiles',
+    description: 'Find a hypnotherapist in the US: compare 1,150+ profiles by city, focus area, session format, website and phone details before contacting practitioners directly.',
     keywords: 'hypnotherapists, hypnotherapists directory, hypnotherapist directory, find hypnotherapists, find a hypnotherapist, hypnotherapist finder, search hypnotherapists',
     alternates: {
         canonical: 'https://hypnotherapy-finder.com/find-a-hypnotherapist',
     },
     openGraph: {
-        title: 'Hypnotherapists Directory | Compare Profiles Before Booking',
-        description: 'Compare US hypnotherapist profiles by city, focus area, session format, website and phone details before contacting practitioners directly.',
+        title: 'Find a Hypnotherapist | US Directory & Profiles',
+        description: 'Find a hypnotherapist and compare US profiles by city, focus area, session format, website and phone details before contacting practitioners directly.',
         url: 'https://hypnotherapy-finder.com/find-a-hypnotherapist',
         type: 'website',
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Hypnotherapists Directory | Compare Profiles Before Booking',
-        description: 'Compare 1,150+ hypnotherapist profiles in a US directory before contacting practitioners directly.',
+        title: 'Find a Hypnotherapist | US Directory & Profiles',
+        description: 'Find a hypnotherapist and compare 1,150+ US profiles before contacting practitioners directly.',
     },
 };
 
@@ -114,10 +114,10 @@ export default async function FindAHypnotherapistPage() {
                     <section style={{ background: 'linear-gradient(to bottom, oklch(0.22 0.06 185), var(--hf-bg))', padding: '80px 0' }}>
                         <div style={{ maxWidth: 896, margin: '0 auto', padding: '0 16px', textAlign: 'center' }}>
                             <h1 style={{ fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: 800, color: 'var(--hf-fg)', marginBottom: 24, lineHeight: 1.15 }}>
-                                Hypnotherapists Directory
+                                Find a Hypnotherapist: US Directory
                             </h1>
                             <p style={{ fontSize: 18, color: 'var(--hf-fg-dim)', marginBottom: 32, lineHeight: 1.7, maxWidth: 640, margin: '0 auto 32px' }}>
-                                Compare {allPractitioners.length.toLocaleString()}+ hypnotherapist profiles across the United States before you choose who to contact. Start broad, shortlist by practical fit, then confirm credentials, fees, availability, and scope directly with the practitioner.
+                                Find a hypnotherapist by comparing {allPractitioners.length.toLocaleString()}+ profiles across the United States before you choose who to contact. Start broad, shortlist by practical fit, then confirm credentials, fees, availability, and scope directly with the practitioner.
                             </p>
                             {/* Real search input, not just a link to one — this is the page a
                                 visitor (or an agent) expects to search from directly. Plain GET
