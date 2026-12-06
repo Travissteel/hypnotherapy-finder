@@ -7,12 +7,12 @@ import { MapPin, Search, CheckCircle, Users, Star } from 'lucide-react';
 import { getAllPractitioners, getCitiesByInventory } from '@/lib/data/practitioners';
 
 export const metadata = {
-  title: 'Hypnotherapy Near Me | Compare Local Hypnotherapist Profiles',
-  description: 'Searching hypnotherapy near me? Compare local hypnotherapist profiles by area and contact details, then ask about training, fit, fees and availability.',
+  title: 'Hypnotherapy Near Me — Search Local Profiles & Compare Options',
+  description: 'Find hypnotherapy near you: browse local practitioner profiles, compare contact details and session formats, then confirm training, fees and availability directly.',
   keywords: 'hypnotherapy near me, hypnotherapist near me, hypnotist near me, best hypnotherapist near me, certified hypnotherapist near me, local hypnotherapist near me, hypnosis therapy near me',
   alternates: { canonical: 'https://hypnotherapy-finder.com/hypnotherapy-near-me' },
-  openGraph: { title: 'Hypnotherapy Near Me | Compare Local Hypnotherapist Profiles', description: 'Searching hypnotherapy near me? Compare local profiles by area and contact details, then verify training questions directly before booking.', url: 'https://hypnotherapy-finder.com/hypnotherapy-near-me', type: 'website', images: [{ url: '/hypnotherapy-near-me.png', width: 1200, height: 630, alt: 'Find hypnotherapy near me with local practitioner profiles' }] },
-  twitter: { card: 'summary_large_image', title: 'Hypnotherapy Near Me | Compare Local Hypnotherapist Profiles', description: 'Compare local hypnotherapy practitioner profiles, then verify training and fit directly.', images: ['/hypnotherapy-near-me.png'] },
+  openGraph: { title: 'Hypnotherapy Near Me — Search Local Profiles & Compare Options', description: 'Find local profiles, compare practical details, then verify training, fees and availability directly before booking.', url: 'https://hypnotherapy-finder.com/hypnotherapy-near-me', type: 'website', images: [{ url: '/hypnotherapy-near-me.png', width: 1200, height: 630, alt: 'Find hypnotherapy near me with local practitioner profiles' }] },
+  twitter: { card: 'summary_large_image', title: 'Hypnotherapy Near Me — Search Local Profiles & Compare Options', description: 'Find local profiles, compare practical details, then verify training, fees and availability directly.', images: ['/hypnotherapy-near-me.png'] },
 };
 
 export default async function HypnotherapyNearMePage() {
