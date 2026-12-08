@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createRouteHandlerClient } from '@/lib/supabase/server';
+import { revalidatePractitionerProfile } from '@/lib/revalidate-practitioner';
 
 // GET /api/practitioners/[id] - Get specific practitioner
 export async function GET(
@@ -129,6 +130,8 @@ export async function PATCH(
       .single();
 
     if (updateError) throw updateError;
+
+    revalidatePractitionerProfile(updatedPractitioner?.slug);
 
     return NextResponse.json({ practitioner: updatedPractitioner });
   } catch (error: any) {

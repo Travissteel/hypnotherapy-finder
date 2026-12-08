@@ -177,6 +177,7 @@ export default function EspanolPage() {
                   <Link
                     key={city.slug}
                     href={`/es/${city.slug}`}
+                    prefetch={false}
                     className="glass-card hf-card-hover"
                     style={{ padding: 20, textDecoration: 'none', display: 'block' }}
                   >
@@ -207,6 +208,7 @@ export default function EspanolPage() {
                   <Link
                     key={city.slug}
                     href={`/location/${city.slug}`}
+                    prefetch={false}
                     className="glass-card hf-card-hover"
                     style={{ padding: 15, textAlign: 'center', textDecoration: 'none', display: 'block' }}
                   >

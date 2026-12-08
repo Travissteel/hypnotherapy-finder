@@ -53,6 +53,7 @@ export default function LocationsPage() {
                     <Link
                       key={city.slug}
                       href={`/location/${city.slug}`}
+                      prefetch={false}
                       className="glass-card hf-card-hover"
                       style={{ display: 'block', padding: '16px 20px', textDecoration: 'none' }}
                     >
