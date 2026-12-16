@@ -110,6 +110,7 @@ export const PractitionerCardEs: React.FC<PractitionerCardEsProps> = ({ practiti
 
       <Link
         href={`/practitioner/${practitioner.slug}`}
+        prefetch={false}
         style={{
           marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: 6,
           fontSize: 13, fontWeight: 600, color: 'var(--hf-accent)', textDecoration: 'none',

@@ -5,6 +5,17 @@ const nextConfig: NextConfig = {
   // This ensures /about and /about/ are not treated as different pages
   trailingSlash: false,
 
+  // Static directory pages only change on deploy. The default 5-minute client
+  // router cache refetches their RSC payloads all session long; each refetch
+  // that misses the CDN is an ISR read. A new deployment changes the build id,
+  // so this does not keep users on stale pages after a publish.
+  experimental: {
+    staleTimes: {
+      dynamic: 0,
+      static: 86400,
+    },
+  },
+
   // Redirect ghost/old URLs to correct pages
   // NOTE: With trailingSlash: false, Next.js handles trailing slash redirects automatically
   // Do NOT add duplicate redirects for trailing slash versions - this creates redirect chains

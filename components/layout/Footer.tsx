@@ -105,6 +105,7 @@ export function Footer() {
                   <Link
                     key={label}
                     href={href}
+                    prefetch={false}
                     style={{ fontSize: 13, color: 'var(--hf-fg-dim)', textDecoration: 'none', fontWeight: 300, transition: 'color .15s' }}
                     onMouseEnter={e => (e.currentTarget.style.color = 'var(--hf-fg)')}
                     onMouseLeave={e => (e.currentTarget.style.color = 'var(--hf-fg-dim)')}

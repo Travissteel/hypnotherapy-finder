@@ -181,7 +181,7 @@ export default async function HypnotherapyForPainPage() {
                         </div>
                       </div>
                     )}
-                    <Link href={`/practitioner/${practitioner.slug}`} className="btn-gradient hf-btn-accent" style={{ display: 'block', textAlign: 'center', padding: '9px', borderRadius: 8, color: '#fff', fontWeight: 600, fontSize: 13, textDecoration: 'none' }}>View Profile</Link>
+                    <Link href={`/practitioner/${practitioner.slug}`} prefetch={false} className="btn-gradient hf-btn-accent" style={{ display: 'block', textAlign: 'center', padding: '9px', borderRadius: 8, color: '#fff', fontWeight: 600, fontSize: 13, textDecoration: 'none' }}>View Profile</Link>
                   </div>
                 ))}
               </div>

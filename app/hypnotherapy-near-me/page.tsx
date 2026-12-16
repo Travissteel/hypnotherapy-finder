@@ -471,7 +471,7 @@ export default async function HypnotherapyNearMePage() {
                       <span style={{ fontSize: 12, color: 'var(--hf-fg-dim)' }}>{practitioner.city}, {practitioner.state}</span>
                     </div>
                     <p style={{ fontSize: 12, color: 'var(--hf-fg-dim)', lineHeight: 1.5, marginBottom: 16 }}>Open the profile for contact details and website information. Confirm credentials and current services directly with the practitioner.</p>
-                    <Link href={`/practitioner/${practitioner.slug}`} className="btn-gradient hf-btn-accent" style={{ display: 'block', textAlign: 'center', padding: '9px', borderRadius: 8, color: '#fff', fontWeight: 600, fontSize: 13, textDecoration: 'none' }}>View Profile</Link>
+                    <Link href={`/practitioner/${practitioner.slug}`} prefetch={false} className="btn-gradient hf-btn-accent" style={{ display: 'block', textAlign: 'center', padding: '9px', borderRadius: 8, color: '#fff', fontWeight: 600, fontSize: 13, textDecoration: 'none' }}>View Profile</Link>
                   </div>
                 ))}
               </div>
@@ -488,7 +488,7 @@ export default async function HypnotherapyNearMePage() {
               <p style={{ textAlign: 'center', fontSize: 15, color: 'var(--hf-fg-dim)', marginBottom: 40 }}>Looking for hypnotherapy near me in a specific city? Browse our location pages to find hypnotherapist profiles in major cities across the United States.</p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 12 }}>
                 {popularCities.map((city) => (
-                  <Link key={city.slug} href={`/location/${city.slug}`} className="glass-card hf-card-hover" style={{ display: 'block', padding: '16px', textAlign: 'center', textDecoration: 'none' }}>
+                  <Link key={city.slug} href={`/location/${city.slug}`} prefetch={false} className="glass-card hf-card-hover" style={{ display: 'block', padding: '16px', textAlign: 'center', textDecoration: 'none' }}>
                     <MapPin style={{ width: 16, height: 16, color: 'var(--hf-accent)', margin: '0 auto 8px' }} />
                     <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--hf-fg)', marginBottom: 4 }}>{city.name}</div>
                     <div style={{ fontSize: 12, color: 'var(--hf-fg-dim)' }}>{city.practitionerCount} practitioners</div>

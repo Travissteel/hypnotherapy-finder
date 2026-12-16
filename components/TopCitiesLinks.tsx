@@ -21,6 +21,7 @@ export function TopCitiesLinks({ specialtyLabel }: { specialtyLabel: string }) {
             <Link
               key={city.slug}
               href={`/location/${city.slug}`}
+              prefetch={false}
               className="glass hf-glass-hover"
               style={{ padding: '8px 16px', borderRadius: 9999, color: 'var(--hf-fg-dim)', fontSize: 13, fontWeight: 500, textDecoration: 'none' }}
             >

@@ -1,3 +1,7 @@
+// Built once per deploy. A short s-maxage made every crawler fetch a cache miss.
+export const dynamic = 'force-static';
+export const revalidate = false;
+
 const BASE_URL = 'https://hypnotherapy-finder.com';
 
 // Next.js does not auto-generate an index for generateSitemaps() in app/sitemap.ts,
@@ -24,7 +28,7 @@ ${entries}
   return new Response(xml, {
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=0, s-maxage=3600',
+      'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800',
     },
   });
 }
