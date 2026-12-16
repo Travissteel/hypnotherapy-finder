@@ -108,6 +108,7 @@ export default async function PractitionerPage({ params }: PractitionerPageProps
     'air-austin-10',
     'higher-austin-5',
     'alex-negrete-healing-austin-18',
+    'oasis-healing-austin-6',
   ]);
 
   const schemaType = schemaTypeFor(practitioner.categoryname);
