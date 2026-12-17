@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: LocationPageProps): Promise<M
   else if (slug === 'dallas') title = `Dallas Hypnotherapy | Clinical Hypnotherapist Directory`;
   else if (slug === 'austin') title = `Austin Hypnotherapist | Local Directory & Profiles`;
   else if (slug === 'fort-worth') title = `Clinical Hypnotherapy Sessions Fort Worth, TX | Directory`;
-  else if (slug === 'atlanta') title = `Atlanta Hypnotherapy Directory | ${city.practitionerCount} Local Hypnotherapist Profiles`;
+  else if (slug === 'atlanta') title = `Hypnotherapy Atlanta | ${city.practitionerCount} Local Hypnotherapist Profiles`;
   else if (slug === 'columbus') title = `Hypnotherapy Columbus Ohio | Columbus Ohio Hypnosis Directory`;
   else if (slug === 'detroit') title = `Detroit Hypnotherapy | Smoking Cessation Hypnosis & Local Profiles`;
   else if (slug === 'baltimore') title = `Baltimore Hypnotherapy | Hypnosis Baltimore & Local Profiles`;
@@ -196,7 +196,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
     : slug === 'dallas' ? 'Dallas Hypnotherapy and Clinical Hypnotherapist Profiles'
     : slug === 'austin' ? 'Austin Hypnotherapist Directory'
     : slug === 'fort-worth' ? 'Clinical Hypnotherapy in Fort Worth, TX'
-    : slug === 'atlanta' ? 'Atlanta Hypnotherapy Directory'
+    : slug === 'atlanta' ? 'Hypnotherapy Atlanta: Local Directory'
     : slug === 'columbus' ? 'Hypnotherapy Columbus Ohio: Local Hypnosis Profiles'
     : slug === 'detroit' ? 'Detroit Hypnotherapy and Smoking Cessation Hypnosis'
     : slug === 'baltimore' ? 'Baltimore Hypnotherapy and Hypnosis Profiles'

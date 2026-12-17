@@ -124,6 +124,9 @@ export default async function PractitionerPage({ params }: PractitionerPageProps
     'oasis-healing-austin-6',
   ]);
 
+  const atlantaConsolidationSlugs = new Set([
+    'atlanta-hypnotherapy-inc-atlanta-14',
+  ]);
   const schemaType = schemaTypeFor(practitioner.categoryname);
   const jacksonvilleSearchGuidance = slug === 'ben-edmonson-jacksonville-7';
   const jsonLd = {
@@ -426,6 +429,18 @@ export default async function PractitionerPage({ params }: PractitionerPageProps
                     </p>
                     <Link href="/location/austin" className="hf-link-hover" style={{ fontSize: 13, color: 'var(--hf-accent)', textDecoration: 'none', fontWeight: 700 }}>
                       Austin hypnotherapist →
+                    </Link>
+                  </div>
+                )}
+
+                {atlantaConsolidationSlugs.has(slug) && (
+                  <div className="glass-card" style={{ padding: '24px' }}>
+                    <h3 style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--hf-fg-dim)', marginBottom: 12 }}>Atlanta directory guide</h3>
+                    <p style={{ fontSize: 13, color: 'var(--hf-fg-dim)', lineHeight: 1.65, marginBottom: 12 }}>
+                      Comparing Atlanta options before contacting one practice? Use the city directory to build a local shortlist by address, phone, website, and category, then confirm current details directly.
+                    </p>
+                    <Link href="/location/atlanta" className="hf-link-hover" style={{ fontSize: 13, color: 'var(--hf-accent)', textDecoration: 'none', fontWeight: 700 }}>
+                      Hypnotherapy Atlanta →
                     </Link>
                   </div>
                 )}
